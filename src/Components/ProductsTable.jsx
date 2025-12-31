@@ -1,6 +1,17 @@
 import { AlertCircle, BarChart3, CheckCircle, DollarSign, Eye, EyeOff, MoreVertical, Package, Percent, TrendingDown, TrendingUp, XCircle } from 'lucide-react';
+import { useState } from 'react';
 
 const ProductsTable = () => {
+   const [currentPage, setCurrentPage] = useState(1);
+   const totalItems = 200;
+   const itemsPerPage = 20;
+   const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+   const handlePageChange = (page) => {
+      if (page >= 1 && page <= totalPages) {
+         setCurrentPage(page);
+      }
+   };
 
    const products = [
       {
@@ -377,26 +388,51 @@ const ProductsTable = () => {
                <div className="text-sm text-gray-600">
                   عرض 1 إلى 5 من 1248 منتج
                </div>
-               <div className="flex items-center gap-2">
-                  <button className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">
-                     السابق
-                  </button>
-                  {[1, 2, 3, 4, 5].map(num => (
-                     <button
-                        key={num}
-                        className={`w-10 h-10 flex items-center justify-center rounded-lg ${num === 1 ? 'bg-blue-600 text-white' : 'border border-gray-300 hover:bg-gray-50'}`}
-                     >
-                        {num}
-                     </button>
-                  ))}
-                  <span className="px-2">...</span>
-                  <button className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">
-                     التالي
-                  </button>
+
+               <div className="px-6 py-4 border-t border-gray-200">
+                  <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                     <div className="text-sm text-gray-600">
+                        عرض {(currentPage - 1) * itemsPerPage + 1} إلى {Math.min(currentPage * itemsPerPage, totalItems)} من {totalItems} منتج
+                     </div>
+
+                     <div className="flex items-center gap-2">
+                        <button
+                           onClick={() => handlePageChange(currentPage - 1)}
+                           disabled={currentPage === 1}
+                           className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                           السابق
+                        </button>
+
+                        {[1, 2, 3, 4, 5].map(num => (
+                           <button
+                              key={num}
+                              onClick={() => handlePageChange(num)}
+                              className={`w-10 h-10 flex items-center justify-center rounded-lg ${currentPage === num ? 'bg-blue-600 text-white' : 'border border-gray-300 hover:bg-gray-50'}`}
+                           >
+                              {num}
+                           </button>
+                        ))}
+
+                        <button
+                           onClick={() => handlePageChange(currentPage + 1)}
+                           disabled={currentPage === totalPages}
+                           className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                           التالي
+                        </button>
+                     </div>
+
+                     <div className="text-sm text-gray-600">
+                        {itemsPerPage} منتج في كل صفحة
+                     </div>
+                  </div>
                </div>
+
                <div className="text-sm text-gray-600">
                   20 منتج في كل صفحة
                </div>
+
             </div>
          </div>
       </div>

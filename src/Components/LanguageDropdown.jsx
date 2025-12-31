@@ -28,8 +28,7 @@ const LanguageDropdown = () => {
     setSelectedLanguage(lang.code);
     setIsOpen(false);
 
-
-    document.documentElement.dir = lang.dir;
+    document.documentElement.dir = lang.dir; 
     document.documentElement.lang = lang.code;
   };
 

@@ -146,7 +146,7 @@ const ProductManagementSection = () => {
                   </div>
                   <div className="mt-3">
                      <span className="text-sm text-green-600 bg-green-50 px-2 py-1 rounded-full">
-                        ↗ 12% زيادة
+                        12% زيادة
                      </span>
                   </div>
                </div>
